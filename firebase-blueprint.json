@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Issue": {
+      "title": "Issue",
+      "description": "Civic complaint reported by a Karachi citizen and managed by AI agents and municipal staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "catIdx": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleUr": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaUr": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Assigned", "In progress", "Overdue", "Verification", "Resolved", "Reopened", "Awaiting Approval"]
+        },
+        "sev": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] },
+        "severityCode": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5"] },
+        "dept": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deptUr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "assignee": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "supporters": { "type": "integer" },
+        "anon": { "type": "boolean" },
+        "desc": { "type": "string", "maxLength": 1000 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "fuzzedLat": { "type": "number" },
+        "fuzzedLng": { "type": "number" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verdict": { "type": "string", "enum": ["ok", "no"] },
+        "aiConfidence": { "type": "number" },
+        "aiReasoning": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "catIdx", "title", "area", "status", "sev", "dept", "supporters", "anon", "lat", "lng", "reporterUid", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["citizen", "officer", "supervisor", "admin"] },
+        "department": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of every AI agent and human governance action.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "inputSummary": { "type": "string", "maxLength": 500 },
+        "outputSummary": { "type": "string", "maxLength": 500 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "issueId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agentName", "action", "userId", "issueId", "timestamp"]
+    },
+    "PendingApproval": {
+      "title": "PendingApproval",
+      "description": "Human-in-the-loop governance gate blocking critical workflow actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "issueId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "severityCode": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5"] },
+        "confidence": { "type": "number" },
+        "estimatedCostPkr": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "requestedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "issueId", "action", "reason", "status", "requestedBy", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Karachi municipal department configuration and SLA targets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "slaHours": { "type": "integer" }
+      },
+      "required": ["id", "name", "code", "slaHours"]
+    }
+  },
+  "firestore": {
+    "/issues/{issueId}": {
+      "schema": { "$ref": "#/entities/Issue" },
+      "description": "Civic issues reported by citizens and dispatched across Karachi departments."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role assignments (admin-managed role elevation)."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail for AI agent and human actions."
+    },
+    "/pending_approvals/{approvalId}": {
+      "schema": { "$ref": "#/entities/PendingApproval" },
+      "description": "HITL approval queue for P1, low-confidence, high-cost, or escalation actions."
+    },
+    "/departments/{deptId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Karachi municipal departments (KMC, KWSB, K-Electric, NHA, Cantonment)."
+    }
+  }
+}

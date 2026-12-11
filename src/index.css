@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #0b1715;
+  --night: #0d1b1a;
+  --teal: #14b8a6;
+  --teal-d: #0f766e;
+  --mint: #5eead4;
+  --muted: #526461;
+  --bg: #f7f9f8;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f4;
+  --line: #e2e8e6;
+  --border: #d5dedb;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html.dark {
+  --ink: #ecf4f2;
+  --night: #0d1b1a;
+  --teal: #14b8a6;
+  --teal-d: #2dd4bf;
+  --mint: #5eead4;
+  --muted: #93aba7;
+  --bg: #091110;
+  --surface: #101c1a;
+  --surface-alt: #162623;
+  --line: #1e3330;
+  --border: #253e3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono,
+.mono {
+  font-family: var(--mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ur='true'] {
+  font-family: 'Noto Nastaliq Urdu', var(--font);
+}
+
+[data-ur='true'] h1,
+[data-ur='true'] h2,
+[data-ur='true'] .font-display {
+  font-family: 'Noto Nastaliq Urdu', var(--font-display);
+  line-height: 1.65;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+label:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Switch toggle */
+.sw {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: #c9d3d1;
+  position: relative;
+  flex: none;
+  transition: background-color 0.15s ease;
+}
+
+html.dark .sw {
+  background: #23423e;
+}
+
+.sw.on {
+  background: var(--teal-d);
+}
+
+.kn {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: inset-inline-start 0.15s ease;
+}
+
+.sw.on .kn {
+  inset-inline-start: 21px;
+}
+
+/* Map vector markers (offline fallback) */
+.pin {
+  position: absolute;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  padding: 0;
+}
+
+.me {
+  position: absolute;
+  left: 44%;
+  top: 46%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: var(--night);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.big-me {
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  background: var(--teal-d);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Shehri Awaz",
+  "description": "Shehri Awaz (شہری آواز): Agentic Civic OS for Karachi. Offline-first PWA with bilingual English/Urdu RTL reporting, AI triage and routing agents, human-in-the-loop governance, and live Google Maps dispatch.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

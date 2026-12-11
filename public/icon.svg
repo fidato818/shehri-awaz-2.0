@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shehri Awaz">
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0d1b1a"/>
+  <path d="M26 51C26 51 12.5 38 12.5 27.5a13.5 13.5 0 0 1 27 0C39.5 38 26 51 26 51Z" fill="url(#pin)"/>
+  <circle cx="26" cy="27.5" r="5.5" fill="#0d1b1a"/>
+  <path d="M44 21.5a8.5 8.5 0 0 1 0 12" fill="none" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M48.5 16.5a15 15 0 0 1 0 22" fill="none" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+</svg>
